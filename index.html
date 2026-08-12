@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Autheo is a Layer-0 Operating System with an integrated Layer-1 blockchain for sovereign identity, decentralized compute, storage, AI, and application infrastructure."
+    >
+
+    <meta
+        name="theme-color"
+        content="#050807"
+    >
+
+    <title>Autheo — The Collective & Living OS</title>
+
+    <style>
+        :root {
+            --bg: #050807;
+            --bg-soft: #080d0b;
+            --panel: #0b110f;
+            --panel-2: #0e1613;
+
+            --green: #00c896;
+            --green-bright: #19e6ad;
+            --green-dark: #007262;
+
+            --text: #f2f7f5;
+            --text-soft: #b7c3be;
+            --text-muted: #71807a;
+
+            --border: rgba(255, 255, 255, 0.09);
+            --border-green: rgba(0, 200, 150, 0.25);
+
+            --max: 1240px;
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(
+                    circle at 50% -20%,
+                    rgba(0, 200, 150, 0.12),
+                    transparent 42%
+                ),
+                var(--bg);
+            color: var(--text);
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(var(--max), calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+
+            background: rgba(5, 8, 7, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .nav-inner {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .logo-mark {
+            width: 30px;
+            height: 30px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid var(--border-green);
+            border-radius: 8px;
+
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 900;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(0,200,150,0.22),
+                    transparent 65%
+                );
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-button {
+            padding: 9px 15px;
+
+            border: 1px solid var(--border);
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-button.primary {
+            border-color: var(--green);
+            background: var(--green);
+            color: #03100c;
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 900px;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+            padding-top: 120px;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+
+            opacity: 0.22;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px
+                );
+
+            background-size: 64px 64px;
+
+            mask-image:
+                linear-gradient(
+                    to bottom,
+                    black,
+                    transparent 80%
+                );
+        }
+
+        .hero-glow {
+            position: absolute;
+
+            width: 700px;
+            height: 700px;
+
+            left: 50%;
+            top: 40%;
+
+            transform: translate(-50%, -50%);
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(0,200,150,0.13),
+                    transparent 67%
+                );
+
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+
+            max-width: 950px;
+            margin: 0 auto;
+
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 7px 12px;
+
+            border: 1px solid var(--border-green);
+            border-radius: 999px;
+
+            background: rgba(0,200,150,0.04);
+
+            color: var(--green-bright);
+
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+            background: var(--green);
+
+            box-shadow:
+                0 0 12px rgba(0,200,150,0.8);
+        }
+
+        .hero h1 {
+            margin-top: 30px;
+
+            font-size:
+                clamp(58px, 8vw, 112px);
+
+            line-height: 0.92;
+            letter-spacing: -0.075em;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            display: block;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #ffffff 20%,
+                    #8ef5d7 70%,
+                    #00c896
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            max-width: 760px;
+            margin: 34px auto 0;
+
+            color: var(--text-soft);
+
+            font-size:
+                clamp(17px, 2vw, 21px);
+
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            margin-top: 38px;
+
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            min-height: 46px;
+            padding: 0 20px;
+
+            border-radius: 10px;
+
+            border: 1px solid var(--border);
+
+            font-size: 14px;
+            font-weight: 700;
+
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .button.primary {
+            background: var(--green);
+            border-color: var(--green);
+            color: #03100c;
+        }
+
+        .button.secondary {
+            background: rgba(255,255,255,0.025);
+        }
+
+        .hero-note {
+            margin-top: 18px;
+
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* =========================================================
+           ARCHITECTURE VISUAL
+        ========================================================= */
+
+        .architecture {
+            margin-top: 90px;
+
+            position: relative;
+        }
+
+        .architecture-shell {
+            position: relative;
+
+            padding: 34px;
+
+            border: 1px solid var(--border);
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.035),
+                    rgba(255,255,255,0.012)
+                );
+
+            box-shadow:
+                0 40px 100px rgba(0,0,0,0.45);
+        }
+
+        .architecture-label {
+            margin-bottom: 24px;
+
+            color: var(--text-muted);
+
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .layer {
+            position: relative;
+
+            padding: 28px;
+
+            border: 1px solid var(--border);
+            border-radius: 16px;
+
+            background: rgba(5,8,7,0.72);
+        }
+
+        .layer + .layer {
+            margin-top: 12px;
+        }
+
+        .layer.layer-zero {
+            border-color: rgba(0,200,150,0.28);
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(0,200,150,0.08),
+                    rgba(0,200,150,0.015)
+                );
+        }
+
+        .layer.layer-one {
+            border-color: rgba(255,255,255,0.14);
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(255,255,255,0.055),
+                    rgba(255,255,255,0.012)
+                );
+        }
+
+        .layer-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            gap: 30px;
+        }
+
+        .layer-number {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .layer-one .layer-number {
+            color: #d5ddd9;
+        }
+
+        .layer h3 {
+            margin-top: 5px;
+
+            font-size: 26px;
+            letter-spacing: -0.035em;
+        }
+
+        .layer-description {
+            max-width: 650px;
+
+            color: var(--text-muted);
+
+            font-size: 14px;
+        }
+
+        .layer-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 10px;
+
+            margin-top: 24px;
+        }
+
+        .layer-item {
+            padding: 14px;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            background: rgba(255,255,255,0.018);
+        }
+
+        .layer-item strong {
+            display: block;
+
+            font-size: 13px;
+        }
+
+        .layer-item span {
+            display: block;
+
+            margin-top: 4px;
+
+            color: var(--text-muted);
+
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           SECTIONS
+        ========================================================= */
+
+        section {
+            padding: 130px 0;
+        }
+
+        .section-header {
+            max-width: 760px;
+        }
+
+        .section-kicker {
+            color: var(--green);
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            margin-top: 16px;
+
+            font-size:
+                clamp(40px, 5vw, 66px);
+
+            line-height: 1;
+            letter-spacing: -0.065em;
+        }
+
+        .section-header p {
+            margin-top: 22px;
+
+            color: var(--text-soft);
+
+            font-size: 17px;
+            line-height: 1.75;
+        }
+
+        /* =========================================================
+           PROBLEM
+        ========================================================= */
+
+        .problem {
+            border-top: 1px solid var(--border);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 80px;
+
+            margin-top: 70px;
+        }
+
+        .problem-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .problem-card {
+            padding: 24px;
+
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            background: rgba(255,255,255,0.018);
+        }
+
+        .problem-card h3 {
+            font-size: 16px;
+        }
+
+        .problem-card p {
+            margin-top: 7px;
+
+            color: var(--text-muted);
+
+            font-size: 14px;
+        }
+
+        .solution-box {
+            padding: 35px;
+
+            border: 1px solid var(--border-green);
+            border-radius: 20px;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(0,200,150,0.1),
+                    transparent 50%
+                ),
+                var(--panel);
+        }
+
+        .solution-box h3 {
+            font-size: 28px;
+            letter-spacing: -0.04em;
+        }
+
+        .solution-box p {
+            margin-top: 16px;
+
+            color: var(--text-soft);
+        }
+
+        /* =========================================================
+           SIX SYSTEMS
+        ========================================================= */
+
+        .systems {
+            border-top: 1px solid var(--border);
+        }
+
+        .systems-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 12px;
+
+            margin-top: 60px;
+        }
+
+        .system-card {
+            min-height: 250px;
+
+            padding: 28px;
+
+            border: 1px solid var(--border);
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.028),
+                    rgba(255,255,255,0.008)
+                );
+
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .system-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-green);
+        }
+
+        .system-index {
+            color: var(--green);
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+
+        .system-card h3 {
+            margin-top: 22px;
+
+            font-size: 22px;
+            letter-spacing: -0.035em;
+        }
+
+        .system-card p {
+            margin-top: 12px;
+
+            color: var(--text-muted);
+
+            font-size: 14px;
+        }
+
+        .system-tags {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-top: 22px;
+        }
+
+        .tag {
+            padding: 5px 8px;
+
+            border: 1px solid var(--border);
+            border-radius: 6px;
+
+            color: var(--text-muted);
+
+            font-size: 10px;
+        }
+
+        /* =========================================================
+           LAYER EXPLANATION
+        ========================================================= */
+
+        .layers-section {
+            border-top: 1px solid var(--border);
+        }
+
+        .layer-explanation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 14px;
+
+            margin-top: 65px;
+        }
+
+        .deep-layer {
+            min-height: 460px;
+
+            padding: 36px;
+
+            border: 1px solid var(--border);
+            border-radius: 20px;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deep-layer.zero {
+            border-color: rgba(0,200,150,0.28);
+
+            background:
+                radial-gradient(
+                    circle at 100% 0,
+                    rgba(0,200,150,0.13),
+                    transparent 45%
+                ),
+                var(--panel);
+        }
+
+        .deep-layer.one {
+            background:
+                radial-gradient(
+                    circle at 100% 0,
+                    rgba(255,255,255,0.08),
+                    transparent 45%
+                ),
+                var(--panel);
+        }
+
+        .deep-number {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .zero .deep-number {
+            color: var(--green);
+        }
+
+        .one .deep-number {
+            color: #dce4e1;
+        }
+
+        .deep-layer h3 {
+            margin-top: 12px;
+
+            font-size: 38px;
+            letter-spacing: -0.055em;
+        }
+
+        .deep-layer > p {
+            margin-top: 18px;
+
+            color: var(--text-soft);
+
+            font-size: 15px;
+        }
+
+        .deep-list {
+            display: grid;
+            gap: 9px;
+
+            margin-top: 30px;
+        }
+
+        .deep-list div {
+            padding: 12px 14px;
+
+            border: 1px solid var(--border);
+            border-radius: 9px;
+
+            background: rgba(255,255,255,0.02);
+
+            color: var(--text-soft);
+
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           FLOW
+        ========================================================= */
+
+        .flow {
+            padding-top: 30px;
+        }
+
+        .flow-line {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, minmax(0, 1fr));
+
+            gap: 10px;
+
+            margin-top: 60px;
+        }
+
+        .flow-node {
+            position: relative;
+
+            padding: 24px;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            background: var(--panel);
+
+            text-align: center;
+        }
+
+        .flow-node:not(:last-child)::after {
+            content: "→";
+
+            position: absolute;
+
+            right: -18px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: var(--green);
+
+            font-size: 18px;
+        }
+
+        .flow-node strong {
+            display: block;
+
+            font-size: 14px;
+        }
+
+        .flow-node span {
+            display: block;
+
+            margin-top: 6px;
+
+            color: var(--text-muted);
+
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           LIVING NETWORK
+        ========================================================= */
+
+        .living {
+            border-top: 1px solid var(--border);
+
+            text-align: center;
+        }
+
+        .living .section-header {
+            margin: 0 auto;
+        }
+
+        .living-visual {
+            position: relative;
+
+            height: 420px;
+
+            max-width: 850px;
+
+            margin: 70px auto 0;
+        }
+
+        .orbit {
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            border: 1px solid rgba(0,200,150,0.18);
+            border-radius: 50%;
+        }
+
+        .orbit.one {
+            width: 180px;
+            height: 180px;
+        }
+
+        .orbit.two {
+            width: 330px;
+            height: 330px;
+        }
+
+        .orbit.three {
+            width: 480px;
+            height: 480px;
+        }
+
+        .core {
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            width: 120px;
+            height: 120px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid var(--green);
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(0,200,150,0.22),
+                    rgba(0,200,150,0.035)
+                );
+
+            box-shadow:
+                0 0 80px rgba(0,200,150,0.13);
+        }
+
+        .core strong {
+            font-size: 14px;
+        }
+
+        .node {
+            position: absolute;
+
+            padding: 9px 12px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            background: var(--panel);
+
+            color: var(--text-soft);
+
+            font-size: 11px;
+        }
+
+        .node.n1 {
+            top: 8%;
+            left: 22%;
+        }
+
+        .node.n2 {
+            top: 22%;
+            right: 13%;
+        }
+
+        .node.n3 {
+            bottom: 20%;
+            left: 10%;
+        }
+
+        .node.n4 {
+            bottom: 7%;
+            right: 24%;
+        }
+
+        .node.n5 {
+            top: 51%;
+            left: 2%;
+        }
+
+        .node.n6 {
+            top: 53%;
+            right: 2%;
+        }
+
+        /* =========================================================
+           BUILDERS
+        ========================================================= */
+
+        .builders {
+            border-top: 1px solid var(--border);
+        }
+
+        .builder-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.2fr 0.8fr;
+
+            gap: 14px;
+
+            margin-top: 65px;
+        }
+
+        .builder-main {
+            padding: 40px;
+
+            border: 1px solid var(--border-green);
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(0,200,150,0.08),
+                    rgba(255,255,255,0.015)
+                );
+        }
+
+        .builder-main h3 {
+            font-size: 38px;
+            letter-spacing: -0.05em;
+        }
+
+        .builder-main p {
+            max-width: 620px;
+
+            margin-top: 15px;
+
+            color: var(--text-soft);
+        }
+
+        .builder-code {
+            margin-top: 30px;
+
+            padding: 22px;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            background: #030605;
+
+            color: #9cebd3;
+
+            font-family:
+                "SFMono-Regular",
+                Consolas,
+                "Liberation Mono",
+                monospace;
+
+            font-size: 12px;
+
+            overflow-x: auto;
+        }
+
+        .builder-side {
+            display: grid;
+            gap: 14px;
+        }
+
+        .builder-card {
+            padding: 28px;
+
+            border: 1px solid var(--border);
+            border-radius: 16px;
+
+            background: var(--panel);
+        }
+
+        .builder-card h3 {
+            font-size: 20px;
+        }
+
+        .builder-card p {
+            margin-top: 8px;
+
+            color: var(--text-muted);
+
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           COMMUNITY
+        ========================================================= */
+
+        .community {
+            border-top: 1px solid var(--border);
+        }
+
+        .community-grid {
+            display: grid;
+
+            grid-template-columns:
+                0.8fr 1.2fr;
+
+            gap: 80px;
+
+            margin-top: 65px;
+        }
+
+        .community-number {
+            font-size:
+                clamp(70px, 9vw, 130px);
+
+            line-height: 0.8;
+
+            letter-spacing: -0.08em;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    white,
+                    var(--green)
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .community-label {
+            margin-top: 20px;
+
+            color: var(--text-muted);
+
+            font-size: 14px;
+        }
+
+        .team-description {
+            color: var(--text-soft);
+
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           TOKEN
+        ========================================================= */
+
+        .token {
+            border-top: 1px solid var(--border);
+        }
+
+        .token-box {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 50px;
+
+            margin-top: 60px;
+
+            padding: 40px;
+
+            border: 1px solid var(--border-green);
+            border-radius: 22px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(0,200,150,0.11),
+                    transparent 45%
+                ),
+                var(--panel);
+        }
+
+        .token-symbol {
+            color: var(--green);
+
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+
+        .token-box h3 {
+            margin-top: 10px;
+
+            font-size: 44px;
+            letter-spacing: -0.055em;
+        }
+
+        .token-box p {
+            margin-top: 14px;
+
+            color: var(--text-soft);
+        }
+
+        .token-status {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            padding-left: 30px;
+
+            border-left: 1px solid var(--border);
+        }
+
+        .token-status strong {
+            font-size: 18px;
+        }
+
+        .token-status span {
+            margin-top: 8px;
+
+            color: var(--text-muted);
+
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           FAQ
+        ========================================================= */
+
+        .faq {
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-list {
+            max-width: 850px;
+
+            margin-top: 55px;
+        }
+
+        details {
+            border-top: 1px solid var(--border);
+        }
+
+        details:last-child {
+            border-bottom: 1px solid var(--border);
+        }
+
+        summary {
+            padding: 23px 0;
+
+            cursor: pointer;
+
+            list-style: none;
+
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+
+            float: right;
+
+            color: var(--green);
+
+            font-size: 20px;
+            font-weight: 400;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        details p {
+            max-width: 760px;
+
+            padding-bottom: 24px;
+
+            color: var(--text-muted);
+
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           FINAL CTA
+        ========================================================= */
+
+        .cta {
+            padding: 170px 0;
+
+            text-align: center;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .cta h2 {
+            max-width: 850px;
+
+            margin: 0 auto;
+
+            font-size:
+                clamp(45px, 7vw, 88px);
+
+            line-height: 0.98;
+            letter-spacing: -0.075em;
+        }
+
+        .cta h2 span {
+            color: var(--green);
+        }
+
+        .cta p {
+            max-width: 650px;
+
+            margin: 25px auto 0;
+
+            color: var(--text-soft);
+
+            font-size: 17px;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 35px;
+
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+
+            padding: 55px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+
+            grid-template-columns:
+                1.5fr repeat(3, 1fr);
+
+            gap: 40px;
+        }
+
+        .footer-brand p {
+            max-width: 330px;
+
+            margin-top: 15px;
+
+            color: var(--text-muted);
+
+            font-size: 13px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 15px;
+
+            color: var(--text);
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-column a {
+            display: block;
+
+            margin-top: 9px;
+
+            color: var(--text-muted);
+
+            font-size: 13px;
+        }
+
+        .footer-column a:hover {
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+
+            margin-top: 55px;
+            padding-top: 20px;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--text-muted);
+
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .layer-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .problem-grid,
+            .layer-explanation,
+            .builder-grid,
+            .community-grid,
+            .token-box {
+                grid-template-columns: 1fr;
+            }
+
+            .systems-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .token-status {
+                padding-left: 0;
+                padding-top: 25px;
+
+                border-left: 0;
+                border-top: 1px solid var(--border);
+            }
+
+            .flow-line {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-node:not(:last-child)::after {
+                content: "↓";
+
+                right: 50%;
+                top: auto;
+                bottom: -25px;
+
+                transform: translateX(50%);
+            }
+
+            .living-visual {
+                transform: scale(0.75);
+            }
+
+            .footer-grid {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: min(
+                    var(--max),
+                    calc(100% - 26px)
+                );
+            }
+
+            .nav-actions .nav-button:first-child {
+                display: none;
+            }
+
+            .hero {
+                min-height: 780px;
+            }
+
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            section {
+                padding: 90px 0;
+            }
+
+            .architecture-shell {
+                padding: 15px;
+            }
+
+            .layer {
+                padding: 21px;
+            }
+
+            .layer-head {
+                display: block;
+            }
+
+            .layer-description {
+                margin-top: 12px;
+            }
+
+            .layer-grid,
+            .systems-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .deep-layer {
+                min-height: auto;
+                padding: 26px;
+            }
+
+            .living-visual {
+                transform: scale(0.58);
+                margin-left: -70px;
+                margin-right: -70px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                display: block;
+            }
+
+            .footer-bottom span {
+                display: block;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav>
+    <div class="container nav-inner">
+
+        <a
+            href="#top"
+            class="logo"
+        >
+            <span class="logo-mark">A</span>
+            AUTHEO
+        </a>
+
+        <div class="nav-links">
+            <a href="#architecture">Architecture</a>
+            <a href="#systems">Platform</a>
+            <a href="#builders">Developers</a>
+            <a href="#network">Network</a>
+            <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="nav-actions">
+            <a
+                href="https://docs.autheo.com/start-here/autheo-os-model"
+                class="nav-button"
+            >
+                Docs
+            </a>
+
+            <a
+                href="https://www.autheo.com/join"
+                class="nav-button primary"
+            >
+                Early Access
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<main id="top">
+
+<section class="hero">
+
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                The Collective & Living OS
+            </div>
+
+            <h1>
+                <span>Own the</span>
+                <span>Internet.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Autheo is a Layer-0 Operating System with an integrated
+                Layer-1 blockchain — coordinating identity, compute,
+                storage, messaging, AI, and sovereign application
+                infrastructure in one interoperable environment.
+            </p>
+
+            <div class="hero-actions">
+
+                <a
+                    href="https://docs.autheo.com/start-here/autheo-os-model"
+                    class="button primary"
+                >
+                    Explore the Architecture
+                    →
+                </a>
+
+                <a
+                    href="https://www.autheo.com/join"
+                    class="button secondary"
+                >
+                    Join Early Access
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                A new infrastructure model for Web2 + Web3 + AI.
+            </div>
+
+        </div>
+
+
+        <!-- Architecture preview -->
+
+        <div
+            class="architecture"
+            id="architecture"
+        >
+
+            <div class="architecture-shell">
+
+                <div class="architecture-label">
+                    Autheo System Architecture
+                </div>
+
+
+                <!-- Layer 0 -->
+
+                <div class="layer layer-zero">
+
+                    <div class="layer-head">
+
+                        <div>
+                            <div class="layer-number">
+                                Layer 0 · Operating System
+                            </div>
+
+                            <h3>
+                                Coordinate the Network
+                            </h3>
+                        </div>
+
+                        <p class="layer-description">
+                            The infrastructure and orchestration layer.
+                            Layer-0 connects people, applications,
+                            services, devices, compute resources,
+                            storage, messaging, and external networks.
+                        </p>
+
+                    </div>
+
+                    <div class="layer-grid">
+
+                        <div class="layer-item">
+                            <strong>Identity</strong>
+                            <span>TheoID & sovereign credentials</span>
+                        </div>
+
+                        <div class="layer-item">
+                            <strong>Compute</strong>
+                            <span>Distributed cloud & edge execution</span>
+                        </div>
+
+                        <div class="layer-item">
+                            <strong>Storage</strong>
+                            <span>Distributed data infrastructure</span>
+                        </div>
+
+                        <div class="layer-item">
+                            <strong>Messaging</strong>
+                            <span>Peer-to-peer communication</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Layer 1 -->
+
+                <div class="layer layer-one">
+
+                    <div class="layer-head">
+
+                        <div>
+                            <div class="layer-number">
+                                Layer 1 · Sovereign Blockchain
+                            </div>
+
+                            <h3>
+                                Settle the Network
+                            </h3>
+                        </div>
+
+                        <p class="layer-description">
+                            The blockchain execution and settlement layer.
+                            Layer-1 provides consensus, shared state,
+                            transactions, smart contracts, economic
+                            coordination, and sovereign on-chain
+                            application infrastructure.
+                        </p>
+
+                    </div>
+
+                    <div class="layer-grid">
+
+                        <div class="layer-item">
+                            <strong>Consensus</strong>
+                            <span>Distributed validator network</span>
+                        </div>
+
+                        <div class="layer-item">
+                            <strong>State</strong>
+                            <span>Sovereign blockchain state</span>
+                        </div>
+
+                        <div class="layer-item">
+                            <strong>Smart Contracts</strong>
+                            <span>Programmable application logic</span>
+                        </div>
+
+                        <div class="layer-item">
+                            <strong>THEO</strong>
+                            <span>Native economic coordination</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROBLEM
+========================================================= -->
+
+<section class="problem">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-kicker">
+                The Infrastructure Problem
+            </div>
+
+            <h2>
+                The internet became powerful.
+                Its infrastructure became fragmented.
+            </h2>
+
+            <p>
+                Modern applications depend on dozens of disconnected
+                services — cloud platforms, databases, identity
+                providers, APIs, blockchain networks, AI systems,
+                messaging layers, and developer tools.
+            </p>
+
+        </div>
+
+
+        <div class="problem-grid">
+
+            <div class="problem-list">
+
+                <div class="problem-card">
+                    <h3>Infrastructure fragmentation</h3>
+                    <p>
+                        Developers assemble infrastructure from
+                        independent providers instead of building
+                        on a coordinated computing environment.
+                    </p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>Web2 / Web3 separation</h3>
+                    <p>
+                        Traditional applications and decentralized
+                        networks often require entirely different
+                        stacks, identities, and integration models.
+                    </p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>Cloud dependency</h3>
+                    <p>
+                        Applications frequently rent infrastructure
+                        without owning the underlying network,
+                        compute, identity, or data relationships.
+                    </p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>AI without infrastructure sovereignty</h3>
+                    <p>
+                        AI agents need identity, memory, compute,
+                        communication, permissions, and economic
+                        coordination — not just an API endpoint.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="solution-box">
+
+                <h3>
+                    Autheo turns the stack into a system.
+                </h3>
+
+                <p>
+                    Instead of connecting isolated products together,
+                    Autheo provides a coordinated environment where
+                    identity, infrastructure, blockchain state,
+                    developer tooling, and intelligence can operate
+                    together.
+                </p>
+
+                <p>
+                    The result is not simply another blockchain.
+                    It is an operating layer for sovereign,
+                    interoperable applications and networks.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SIX CORE SYSTEMS
+========================================================= -->
+
+<section
+    class="systems"
+    id="systems"
+>
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-kicker">
+                One Integrated Environment
+            </div>
+
+            <h2>
+                Six systems.
+                One stack.
+            </h2>
+
+            <p>
+                Autheo brings the major infrastructure primitives
+                developers need into one coordinated platform.
+            </p>
+
+        </div>
+
+
+        <div class="systems-grid">
+
+            <article class="system-card">
+
+                <div class="system-index">
+                    01 · FOUNDATION
+                </div>
+
+                <h3>
+                    Layer-0 + Layer-1
+                </h3>
+
+                <p>
+                    Layer-0 coordinates infrastructure and
+                    interoperability. Layer-1 provides sovereign
+                    blockchain execution, consensus, state,
+                    and economic settlement.
+                </p>
+
+                <div class="system-tags">
+                    <span class="tag">Operating System</span>
+                    <span class="tag">Blockchain</span>
+                    <span class="tag">Consensus</span>
+                </div>
+
+            </article>
+
+
+            <article class="system-card">
+
+                <div class="system-index">
+                    02 · INFRASTRUCTURE
+                </div>
+
+                <h3>
+                    Decentralized Cloud
+                </h3>
+
+                <p>
+                    Compute, storage, networking, messaging,
+                    and edge resources become composable
+                    infrastructure instead of isolated services.
+                </p>
+
+                <div class="system-tags">
+                    <span class="tag">Compute</span>
+                    <span class="tag">Storage</span>
+                    <span class="tag">Edge</span>
+                    <span class="tag">P2P</span>
+                </div>
+
+            </article>
+
+
+            <article class="system-card">
+
+                <div class="system-index">
+                    03 · DEVELOPMENT
+                </div>
+
+                <h3>
+                    Full-Stack SDKs
+                </h3>
+
+                <p>
+                    Build frontend applications, backend services,
+                    smart contracts, infrastructure, and network
+                    integrations through a unified developer model.
+                </p>
+
+                <div class="system-tags">
+                    <span class="tag">SDK</span>
+                    <span class="tag">APIs</span>
+                    <span class="tag">Smart Contracts</span>
+                </div>
+
+            </article>
+
+
+            <article class="system-card">
+
+                <div class="system-index">
+                    04 · WORKSPACE
+                </div>
+
+                <h3>
+                    DevHub
+                </h3>
+
+                <p>
+                    A native development environment for building,
+                    testing, deploying, observing, and scaling
+                    applications across the Autheo stack.
+                </p>
+
+                <div class="system-tags">
+                    <span class="tag">Build</span>
+                    <span class="tag">Deploy</span>
+                    <span class="tag">Observe</span>
+                </div>
+
+            </article>
+
+
+            <article class="system-card">
+
+                <div class="system-index">
+                    05 · IDENTITY
+                </div>
+
+                <h3>
+                    TheoID
+                </h3>
+
+                <p>
+                    Sovereign identity infrastructure for people,
+                    applications, devices, agents, and digital
+                    assets — designed for a post-quantum future.
+                </p>
+
+                <div class="system-tags">
+                    <span class="tag">Identity</span>
+                    <span class="tag">Authentication</span>
+                    <span class="tag">PQC</span>
+                </div>
+
+            </article>
+
+
+            <article class="system-card">
+
+                <div class="system-index">
+                    06 · INTELLIGENCE
+                </div>
+
+                <h3>
+                    THEO AI
+                </h3>
+
+                <p>
+                    AI-native capabilities for automation,
+                    orchestration, intelligent agents, adaptive
+                    workflows, and machine-driven interaction
+                    with the network.
+                </p>
+
+                <div class="system-tags">
+                    <span class="tag">AI</span>
+                    <span class="tag">Agents</span>
+                    <span class="tag">Automation</span>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LAYER 0 / LAYER 1
+========================================================= -->
+
+<section class="layers-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-kicker">
+                Understand the Difference
+            </div>
+
+            <h2>
+                Two layers.
+                Two different jobs.
+            </h2>
+
+            <p>
+                Autheo does not treat Layer-0 and Layer-1 as
+                interchangeable terminology. They solve different
+                infrastructure problems and work together.
+            </p>
+
+        </div>
+
+
+        <div class="layer-explanation">
+
+            <div class="deep-layer zero">
+
+                <div class="deep-number">
+                    Layer 0
+                </div>
+
+                <h3>
+                    The Operating System
+                </h3>
+
+                <p>
+                    Layer-0 is the coordination fabric beneath
+                    applications and networks. It connects resources,
+                    identities, services, devices, and execution
+                    environments.
+                </p>
+
+                <div class="deep-list">
+
+                    <div>
+                        Distributed compute and cloud infrastructure
+                    </div>
+
+                    <div>
+                        Decentralized storage and data systems
+                    </div>
+
+                    <div>
+                        Identity and authentication
+                    </div>
+
+                    <div>
+                        Peer-to-peer networking and messaging
+                    </div>
+
+                    <div>
+                        Cross-network interoperability
+                    </div>
+
+                    <div>
+                        Developer infrastructure and orchestration
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="deep-layer one">
+
+                <div class="deep-number">
+                    Layer 1
+                </div>
+
+                <h3>
+                    The Sovereign Ledger
+                </h3>
+
+                <p>
+                    Layer-1 is the blockchain execution and
+                    settlement environment. It maintains shared
+                    state and provides the consensus and economic
+                    foundation for sovereign applications.
+                </p>
+
+                <div class="deep-list">
+
+                    <div>
+                        Distributed consensus and validator security
+                    </div>
+
+                    <div>
+                        Transaction execution and shared state
+                    </div>
+
+                    <div>
+                        Smart contracts and programmable logic
+                    </div>
+
+                    <div>
+                        Native THEO economic coordination
+                    </div>
+
+                    <div>
+                        On-chain governance and application state
+                    </div>
+
+                    <div>
+                        Blockchain interoperability
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="flow">
+
+            <div class="flow-line">
+
+                <div class="flow-node">
+                    <strong>Identity</strong>
+                    <span>Who is acting?</span>
+                </div>
+
+                <div class="flow-node">
+                    <strong>Layer 0</strong>
+                    <span>How does the system coordinate?</span>
+                </div>
+
+                <div class="flow-node">
+                    <strong>Compute</strong>
+                    <span>Where does execution happen?</span>
+                </div>
+
+                <div class="flow-node">
+                    <strong>Layer 1</strong>
+                    <span>What becomes sovereign state?</span>
+                </div>
+
+                <div class="flow-node">
+                    <strong>Application</strong>
+                    <span>What does the user experience?</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LIVING NETWORK
+========================================================= -->
+
+<section
+    class="living"
+    id="network"
+>
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-kicker">
+                The Living Network
+            </div>
+
+            <h2>
+                Infrastructure that
+                becomes more connected.
+            </h2>
+
+            <p>
+                Every application, node, service, device, developer,
+                and agent can become part of the same larger system.
+                Autheo is designed as a network that can expand
+                horizontally rather than remaining trapped inside
+                a single infrastructure provider.
+            </p>
+
+        </div>
+
+
+        <div class="living-visual">
+
+            <div class="orbit one"></div>
+            <div class="orbit two"></div>
+            <div class="orbit three"></div>
+
+            <div class="core">
+                <strong>AUTHEO</strong>
+            </div>
+
+            <div class="node n1">
+                Compute
+            </div>
+
+            <div class="node n2">
+                AI Agents
+            </div>
+
+            <div class="node n3">
+                Identity
+            </div>
+
+            <div class="node n4">
+                Applications
+            </div>
+
+            <div class="node n5">
+                Storage
+            </div>
+
+            <div class="node n6">
+                Networks
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     BUILDERS
+========================================================= -->
+
+<section
+    class="builders"
+    id="builders"
+>
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-kicker">
+                Built for Builders
+            </div>
+
+            <h2>
+                Stop assembling
+                the stack.
+            </h2>
+
+            <p>
+                Build against an integrated environment instead of
+                stitching together identity providers, cloud APIs,
+                blockchain infrastructure, storage services,
+                messaging systems, and AI platforms independently.
+            </p>
+
+        </div>
+
+
+        <div class="builder-grid">
+
+            <div class="builder-main">
+
+                <h3>
+                    One developer model.
+                    Multiple execution environments.
+                </h3>
+
+                <p>
+                    Autheo is designed so developers can build
+                    applications that span traditional web
+                    interfaces, decentralized infrastructure,
+                    blockchain state, edge resources, and
+                    intelligent agents.
+                </p>
+
+                <div class="builder-code">
+<pre><code>Application
+     │
+     ├── Frontend
+     ├── Backend
+     ├── Smart Contracts
+     ├── Identity
+     ├── AI Agents
+     │
+     ▼
+Autheo SDK
+     │
+     ▼
+Layer 0
+     │
+     ├── Compute
+     ├── Storage
+     ├── Messaging
+     ├── Identity
+     └── Interoperability
+     │
+     ▼
+Layer 1
+     │
+     ├── Consensus
+     ├── State
+     ├── Transactions
+     └── Economic Settlement</code></pre>
+                </div>
+
+            </div>
+
+
+            <div class="builder-side">
+
+                <div class="builder-card">
+
+                    <h3>
+                        DevHub
+                    </h3>
+
+                    <p>
+                        A native workspace for developing,
+                        testing, deploying, monitoring, and
+                        scaling applications.
+                    </p>
+
+                </div>
+
+
+                <div class="builder-card">
+
+                    <h3>
+                        Infrastructure APIs
+                    </h3>
+
+                    <p>
+                        Access compute, storage, messaging,
+                        identity, blockchain, and network
+                        capabilities programmatically.
+                    </p>
+
+                </div>
+
+
+                <div class="builder-card">
+
+                    <h3>
+                        Sovereign Applications
+                    </h3>
+
+                    <p>
+                        Build applications that can own their
+                        identity, state, infrastructure relationships,
+                        and economic interactions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     COMMUNITY
+========================================================= -->
+
+<section class="community">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-kicker">
+                Built by Builders
+            </div>
+
+            <h2>
+                A network is more than
+                its technology.
+            </h2>
+
+        </div>
+
+
+        <div class="community-grid">
+
+            <div>
+
+                <div class="community-number">
+                    100+
+                </div>
+
+                <div class="community-label">
+                    Co-founders, contributors,
+                    builders, and collaborators.
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <p class="team-description">
+                    Autheo brings together people working across
+                    blockchain, artificial intelligence, gaming,
+                    open source, cybersecurity, infrastructure,
+                    product, and enterprise technology.
+                </p>
+
+                <p
+                    class="team-description"
+                    style="margin-top: 20px;"
+                >
+                    The goal is larger than launching another
+                    network. It is to create infrastructure where
+                    developers and enterprises can participate in
+                    the network itself — rather than simply renting
+                    a small piece of someone else's stack.
+                </p>
+
+                <div
+                    style="margin-top: 28px;"
+                >
+                    <a
+                        href="https://www.autheo.com/team"
+                        class="button secondary"
+                    >
+                        Meet the Team →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TOKEN
+========================================================= -->
+
+<section class="token">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-kicker">
+                Network Economy
+            </div>
+
+            <h2>
+                THEO
+            </h2>
+
+            <p>
+                The native economic asset of the Autheo ecosystem,
+                designed to participate in the coordination and
+                growth of the network.
+            </p>
+
+        </div>
+
+
+        <div class="token-box">
+
+            <div>
+
+                <div class="token-symbol">
+                    NATIVE NETWORK ASSET
+                </div>
+
+                <h3>
+                    THEO
+                </h3>
+
+                <p>
+                    THEO provides the economic foundation for
+                    participation across the Autheo ecosystem,
+                    connecting users, builders, infrastructure,
+                    and network activity.
+                </p>
+
+                <div style="margin-top: 25px;">
+
+                    <a
+                        href="https://www.autheo.com/token-launch"
+                        class="button primary"
+                    >
+                        Learn About THEO →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="token-status">
+
+                <strong>
+                    Token Launch
+                </strong>
+
+                <span>
+                    THEO is launching via Hydrex this summer.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FAQ
+========================================================= -->
+
+<section
+    class="faq"
+    id="faq"
+>
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-kicker">
+                Frequently Asked
+            </div>
+
+            <h2>
+                Questions.
+            </h2>
+
+        </div>
+
+
+        <div class="faq-list">
+
+            <details>
+                <summary>
+                    What is Autheo?
+                </summary>
+
+                <p>
+                    Autheo is a Layer-0 Operating System with an
+                    integrated Layer-1 blockchain. Layer-0 provides
+                    the coordination and infrastructure environment,
+                    while Layer-1 provides sovereign blockchain
+                    execution, consensus, shared state, and
+                    economic settlement.
+                </p>
+            </details>
+
+
+            <details>
+                <summary>
+                    What can I build on Autheo?
+                </summary>
+
+                <p>
+                    Developers can build decentralized applications,
+                    Web2/Web3 applications, smart contracts,
+                    infrastructure services, AI-powered systems,
+                    agentic applications, sovereign ecosystems,
+                    and services that use distributed compute,
+                    storage, identity, and messaging.
+                </p>
+            </details>
+
+
+            <details>
+                <summary>
+                    Why have both Layer-0 and Layer-1?
+                </summary>
+
+                <p>
+                    They solve different problems. Layer-0 coordinates
+                    infrastructure and interoperability across the
+                    broader system. Layer-1 provides a sovereign
+                    blockchain environment for consensus, state,
+                    transactions, smart contracts, and economic
+                    settlement.
+                </p>
+            </details>
+
+
+            <details>
+                <summary>
+                    How is Autheo different from Ethereum or Solana?
+                </summary>
+
+                <p>
+                    Autheo is designed as more than a blockchain
+                    network. Its architecture combines an operating
+                    and infrastructure layer with a sovereign
+                    Layer-1, bringing identity, compute, storage,
+                    messaging, developer tooling, and AI into the
+                    same broader system.
+                </p>
+            </details>
+
+
+            <details>
+                <summary>
+                    What is TheoID?
+                </summary>
+
+                <p>
+                    TheoID is Autheo's identity infrastructure for
+                    people, applications, devices, agents, and
+                    digital assets. It is designed around sovereign
+                    identity and modern cryptographic security,
+                    including post-quantum considerations.
+                </p>
+            </details>
+
+
+            <details>
+                <summary>
+                    What is DevHub?
+                </summary>
+
+                <p>
+                    DevHub is the native developer workspace for
+                    building, testing, deploying, and operating
+                    applications across the Autheo stack.
+                </p>
+            </details>
+
+
+            <details>
+                <summary>
+                    Is Autheo live?
+                </summary>
+
+                <p>
+                    Autheo is an evolving network with its blockchain,
+                    infrastructure, developer ecosystem, and broader
+                    platform capabilities being developed and deployed
+                    as part of the network's ongoing rollout.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FINAL CTA
+========================================================= -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <h2>
+            Web3 needed an OS.
+            <span>This is it.</span>
+        </h2>
+
+        <p>
+            Build applications, infrastructure, networks, and
+            intelligent systems on a stack designed to be
+            sovereign, interoperable, and alive.
+        </p>
+
+
+        <div class="cta-actions">
+
+            <a
+                href="https://www.autheo.com/join"
+                class="button primary"
+            >
+                Join Autheo
+                →
+            </a>
+
+            <a
+                href="https://docs.autheo.com/start-here/autheo-os-model"
+                class="button secondary"
+            >
+                Read the Documentation
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a
+                    href="#top"
+                    class="logo"
+                >
+                    <span class="logo-mark">A</span>
+                    AUTHEO
+                </a>
+
+                <p>
+                    The Collective & Living OS —
+                    connecting identity, infrastructure,
+                    blockchain, developers, and intelligence
+                    into one interoperable environment.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Platform
+                </h4>
+
+                <a href="https://www.autheo.com/what-is-autheo">
+                    What is Autheo?
+                </a>
+
+                <a href="https://www.autheo.com/technology">
+                    Technology
+                </a>
+
+                <a href="https://www.autheo.com/agentic-commerce">
+                    Agentic Commerce
+                </a>
+
+                <a href="https://www.autheo.com/build">
+                    Build with Autheo
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Ecosystem
+                </h4>
+
+                <a href="https://www.autheo.com/nodesale">
+                    Node Sale
+                </a>
+
+                <a href="https://www.autheo.com/theo-token">
+                    THEO Token
+                </a>
+
+                <a href="https://www.autheo.com/developers">
+                    Developers
+                </a>
+
+                <a href="https://www.autheo.com/join">
+                    Join Autheo
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Resources
+                </h4>
+
+                <a
+                    href="https://docs.autheo.com/start-here/autheo-os-model"
+                >
+                    Documentation
+                </a>
+
+                <a href="https://www.autheo.com/team">
+                    Team
+                </a>
+
+                <a href="https://www.autheo.com/token-launch">
+                    Token Launch
+                </a>
+
+                <a href="https://www.autheo.com/">
+                    Autheo.com
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 Autheo. All rights reserved.
+            </span>
+
+            <span>
+                Sovereign infrastructure for the intelligent internet.
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    /*
+     * Minimal interaction layer
+     *
+     * Keeps the homepage dependency-free.
+     */
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const nav = document.querySelector("nav");
+
+        let lastScroll = 0;
+
+        window.addEventListener(
+            "scroll",
+            () => {
+
+                const currentScroll = window.scrollY;
+
+                if (currentScroll > 20) {
+
+                    nav.style.borderBottomColor =
+                        "rgba(255,255,255,0.10)";
+
+                } else {
+
+                    nav.style.borderBottomColor =
+                        "rgba(255,255,255,0.06)";
+                }
+
+                lastScroll = currentScroll;
+
+            },
+            {
+                passive: true
+            }
+        );
+
+
+        /*
+         * Reveal sections as they enter the viewport.
+         */
+
+        const sections =
+            document.querySelectorAll(
+                "section"
+            );
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.style.opacity = "1";
+                            entry.target.style.transform =
+                                "translateY(0)";
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.08
+                }
+            );
+
+
+        sections.forEach(section => {
+
+            section.style.opacity = "0";
+            section.style.transform =
+                "translateY(18px)";
+
+            section.style.transition =
+                "opacity 0.7s ease, transform 0.7s ease";
+
+            observer.observe(section);
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
